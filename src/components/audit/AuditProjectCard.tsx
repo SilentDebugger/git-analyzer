@@ -6,6 +6,7 @@ import { AuditProject } from "@/lib/types";
 interface AuditProjectCardProps {
   project: AuditProject;
   index: number;
+  onFix: (project: AuditProject) => void;
 }
 
 function getRemoteIcon(url: string): string {
@@ -31,6 +32,7 @@ function getRemoteIconColor(provider: string): string {
 export default function AuditProjectCard({
   project,
   index,
+  onFix,
 }: AuditProjectCardProps) {
   return (
     <motion.div
@@ -53,13 +55,34 @@ export default function AuditProjectCard({
             {project.path}
           </p>
         </div>
-        <div className="flex flex-shrink-0 items-center gap-1.5 rounded-lg bg-white/[0.05] px-2.5 py-1">
-          <span className="text-lg font-semibold tracking-tight text-white/85">
-            {project.commitCount}
-          </span>
-          <span className="text-[10px] text-white/30">
-            commit{project.commitCount !== 1 ? "s" : ""}
-          </span>
+        <div className="flex flex-shrink-0 items-center gap-2">
+          <button
+            onClick={() => onFix(project)}
+            className="flex items-center gap-1.5 rounded-lg border border-amber-500/15 bg-amber-500/[0.08] px-2.5 py-1 text-xs font-medium text-amber-400/70 transition-colors duration-200 hover:border-amber-500/25 hover:bg-amber-500/[0.12] hover:text-amber-300/80"
+          >
+            <svg
+              width="11"
+              height="11"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="flex-shrink-0"
+            >
+              <path d="M10 2l4 4-8 8H2v-4l8-8z" />
+            </svg>
+            Fix
+          </button>
+          <div className="flex items-center gap-1.5 rounded-lg bg-white/[0.05] px-2.5 py-1">
+            <span className="text-lg font-semibold tracking-tight text-white/85">
+              {project.commitCount}
+            </span>
+            <span className="text-[10px] text-white/30">
+              commit{project.commitCount !== 1 ? "s" : ""}
+            </span>
+          </div>
         </div>
       </div>
 

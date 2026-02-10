@@ -48,3 +48,22 @@ export interface AuditResponse {
   scannedRepos: number;
   scanDuration: number;
 }
+
+// --- Rewrite types ---
+
+export interface RewriteRequest {
+  repoPath: string;
+  oldEmail: string;
+  newName: string;
+  newEmail: string;
+  forcePush: boolean;
+}
+
+export interface RewriteResponse {
+  success: boolean;
+  repoName: string;
+  commitsRewritten: number;
+  forcePushed: boolean;
+  localConfigSet: boolean;
+  error?: string;
+}

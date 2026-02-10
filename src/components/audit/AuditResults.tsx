@@ -1,14 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { AuditResponse } from "@/lib/types";
+import { AuditProject, AuditResponse } from "@/lib/types";
 import AuditProjectCard from "./AuditProjectCard";
 
 interface AuditResultsProps {
   data: AuditResponse;
+  onFixProject: (project: AuditProject) => void;
 }
 
-export default function AuditResults({ data }: AuditResultsProps) {
+export default function AuditResults({ data, onFixProject }: AuditResultsProps) {
   const totalCommits = data.projects.reduce(
     (sum, p) => sum + p.commitCount,
     0
@@ -78,6 +79,7 @@ export default function AuditResults({ data }: AuditResultsProps) {
               key={`${project.path}-${i}`}
               project={project}
               index={i}
+              onFix={onFixProject}
             />
           ))}
         </div>

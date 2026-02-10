@@ -125,7 +125,9 @@ function analyzeRepo(
   try {
     const args = [
       "log",
-      "--all",
+      "--branches",
+      "--tags",
+      "--remotes",
       ...authorFlags,
       "--format=%H|%ae|%an|%ad",
       "--date=iso",

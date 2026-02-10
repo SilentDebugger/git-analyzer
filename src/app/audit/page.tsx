@@ -5,7 +5,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import AuditConfig from "@/components/audit/AuditConfig";
 import AuditResults from "@/components/audit/AuditResults";
-import { AuditResponse } from "@/lib/types";
+import RewriteModal from "@/components/audit/RewriteModal";
+import { AuditProject, AuditResponse } from "@/lib/types";
 
 const STORAGE_KEY = "git-audit-config";
 
@@ -40,6 +41,7 @@ export default function AuditPage() {
   const [error, setError] = useState<string | null>(null);
   const [results, setResults] = useState<AuditResponse | null>(null);
   const [mounted, setMounted] = useState(false);
+  const [fixingProject, setFixingProject] = useState<AuditProject | null>(null);
 
   useEffect(() => {
     const config = loadConfig();
@@ -223,7 +225,7 @@ export default function AuditPage() {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.4 }}
             >
-              <AuditResults data={results} />
+              <AuditResults data={results} onFixProject={setFixingProject} />
             </motion.div>
           ) : !error ? (
             <motion.div
@@ -274,6 +276,19 @@ export default function AuditPage() {
           All scanning happens locally on your machine
         </motion.footer>
       </div>
+
+      {/* Rewrite Modal */}
+      {fixingProject && (
+        <RewriteModal
+          project={fixingProject}
+          oldEmail={emails[0] || ""}
+          onClose={() => setFixingProject(null)}
+          onComplete={() => {
+            setFixingProject(null);
+            handleScan();
+          }}
+        />
+      )}
     </div>
   );
 }

@@ -112,6 +112,13 @@ export default function AuditPage() {
             <span className="rounded-lg bg-white/[0.06] px-3 py-1.5 text-sm font-medium text-white/70">
               Audit
             </span>
+            <span className="text-white/15">/</span>
+            <Link
+              href="/deploy"
+              className="rounded-lg px-3 py-1.5 text-sm text-white/40 transition-colors duration-200 hover:bg-white/[0.05] hover:text-white/60"
+            >
+              Deploy
+            </Link>
           </nav>
 
           <div className="flex items-center gap-3 mb-2">

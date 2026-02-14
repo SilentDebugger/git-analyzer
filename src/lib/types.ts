@@ -49,6 +49,99 @@ export interface AuditResponse {
   scanDuration: number;
 }
 
+// --- Deploy types ---
+
+export interface BranchInfo {
+  name: string;
+  isCurrent: boolean;
+  isRemote: boolean;
+  lastCommitDate: string;
+  lastCommitMessage: string;
+  lastCommitAuthor: string;
+  aheadBehind?: { ahead: number; behind: number };
+}
+
+export interface RepoScanResult {
+  repoPath: string;
+  repoName: string;
+  currentBranch: string;
+  branches: BranchInfo[];
+  isExpo: boolean;
+  hasEas: boolean;
+  easProjectId?: string;
+  gitStatus: {
+    staged: number;
+    modified: number;
+    untracked: number;
+    clean: boolean;
+  };
+  remotes: { name: string; url: string }[];
+  defaultBranch: string;
+}
+
+export interface MergeRequest {
+  repoPath: string;
+  sourceBranch: string;
+  targetBranch: string;
+  strategy?: "merge" | "squash" | "rebase";
+  deleteBranchAfter?: boolean;
+}
+
+export interface MergeResponse {
+  success: boolean;
+  message: string;
+  conflicts?: string[];
+  mergedCommits?: number;
+}
+
+export interface EASBuildRequest {
+  repoPath: string;
+  platform: "ios" | "android" | "all";
+  profile: string;
+  message?: string;
+}
+
+export interface EASBuildResponse {
+  success: boolean;
+  message: string;
+  buildId?: string;
+  output?: string;
+}
+
+export interface EASBuild {
+  id: string;
+  platform: string;
+  status: string;
+  profile: string;
+  createdAt: string;
+  completedAt?: string;
+  buildUrl?: string;
+  artifactUrl?: string;
+  error?: string;
+}
+
+export interface EASStatusResponse {
+  builds: EASBuild[];
+  projectId?: string;
+}
+
+export interface GitActionRequest {
+  repoPath: string;
+  action: "checkout" | "pull" | "push" | "delete-branch" | "create-branch" | "fetch" | "stash" | "stash-pop";
+  params?: {
+    branch?: string;
+    newBranch?: string;
+    force?: boolean;
+    fromBranch?: string;
+  };
+}
+
+export interface GitActionResponse {
+  success: boolean;
+  message: string;
+  output?: string;
+}
+
 // --- Rewrite types ---
 
 export interface RewriteRequest {
